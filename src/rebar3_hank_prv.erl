@@ -5,8 +5,6 @@ Plugin provider for _rebar3 hank_.
 
 -export([init/1, do/1, format_error/1]).
 
--define(FILES_PATTERN, "**/*.{erl,hrl,config,app.src,app.src.script}").
-
 -doc false.
 -spec init(rebar_state:t()) -> {ok, rebar_state:t()}.
 init(State) ->
@@ -48,16 +46,18 @@ do(State) ->
     rebar_api:debug("Hank rules: ~p", [Rules]),
     Context = hank_context:from_rebar_state(State),
     rebar_api:debug("Hank Context: ~p", [Context]),
-    %% All files except those under _build or _checkouts
+    HankOpts = rebar_state:get(State, hank, []),
+    DefaultPattern = "**/*.{erl,hrl,config,app.src,app.src.script}",
+    FilesPattern = proplists:get_value(files_pattern, HankOpts, DefaultPattern),
     Files = [
         F
-     || F <- filelib:wildcard(?FILES_PATTERN),
+     || F <- filelib:wildcard(FilesPattern),
         filelib:is_regular(F),
         not is_hidden(F)
     ],
     rebar_api:debug("Hank will use ~p files for analysis: ~p", [length(Files), Files]),
     IgnoreSpecsFromState =
-        case proplists:get_value(ignore, rebar_state:get(State, hank, []), none) of
+        case proplists:get_value(ignore, HankOpts, none) of
             none ->
                 [];
             IgnoreRules ->
@@ -67,8 +67,7 @@ do(State) ->
                     F <- filelib:wildcard(Wildcard)
                 ]
         end,
-    ParsingStyle =
-        proplists:get_value(parsing_style, rebar_state:get(State, hank, []), parallel),
+    ParsingStyle = proplists:get_value(parsing_style, HankOpts, parallel),
     try hank:analyze(Files, IgnoreSpecsFromState, Rules, ParsingStyle, Context) of
         #{
             results := [],
