@@ -87,6 +87,9 @@ The plugin supports the following configuration options in the `hank` section of
 * `rules` (`[hank_rule:t()]`):
     - This is the list of rules to apply to the analyzed code. Each rule is a module that should apply the `hank_rule` behavior.
     - If this option is not defined, Hank will apply all [the default rules](./api-reference.html#modules).
+* `files_pattern` (`string()`):
+    - Hank analyzes files matching this `filelib:wildcard/1` pattern. The default is `**/*.{erl,hrl,config,app.src,app.src.script}`.
+    - For example, `{hank, [{files_pattern, "src/**/*.erl"}]}.` limits analysis to Erlang source files under `src`.
 * `parsing_style` (`hank:parsing_style()`):
     - This parameter determines if Hank should parse files in a parallel (`rpc:pmap/3`) or sequential (`lists:map/2`) fashion.
     - The default value is `parallel` since it's faster.

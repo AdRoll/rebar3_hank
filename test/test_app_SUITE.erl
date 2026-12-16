@@ -4,10 +4,10 @@ Test module for the app in general.
 """.
 
 -export([all/0, init_per_testcase/2, end_per_testcase/2]).
--export([with_warnings/1, without_warnings/1]).
+-export([with_warnings/1, without_warnings/1, files_pattern/1]).
 
 all() ->
-    [with_warnings, without_warnings].
+    [with_warnings, without_warnings, files_pattern].
 
 init_per_testcase(_, Config) ->
     hank_test_utils:init_per_testcase(Config, "test_app").
@@ -54,6 +54,17 @@ without_warnings(_Config) ->
     State4 = rebar_state:set(State3, hank, [{rules, Rules}, IgnorePattern]),
     {ok, _} = rebar3_hank_prv:do(State4),
 
+    {comment, ""}.
+
+-doc """
+Only the matching file should produce a warning when a pattern is set.
+""".
+files_pattern(_Config) ->
+    Options = [{rules, [global_rejector]}, {files_pattern, "src/*.erl"}],
+    State = rebar_state:set(hank_test_utils:init(), hank, Options),
+    {error, Error} = rebar3_hank_prv:do(State),
+    [_, <<"src/a_module.erl:1: global_rejector">>] =
+        binary:split(iolist_to_binary(Error), <<$\n>>, [global, trim]),
     {comment, ""}.
 
 find_warnings(State) ->
