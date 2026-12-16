@@ -1,8 +1,8 @@
 {"1.2.0",
-[{<<"katana_code">>,{pkg,<<"katana_code">>,<<"2.5.1">>},0}]}.
+[{<<"katana_code">>,{pkg,<<"katana_code">>,<<"2.5.4">>},0}]}.
 [
 {pkg_hash,[
- {<<"katana_code">>, <<"6C1105FF186FB98982AD53ABC9D8E6C6B9700B51287389E89B208E12F472C362">>}]},
+ {<<"katana_code">>, <<"EE118A49808E6EEA28E4B515BB72BC52FB461E59919E2290613FF3A56CAC5278">>}]},
 {pkg_hash_ext,[
- {<<"katana_code">>, <<"CC5E5CE267E4C5C434C39077A9C77D03341CAE442EF46703AC1D2010994BD185">>}]}
+ {<<"katana_code">>, <<"4E1FBB074079C3AC3A0A5A639D47FB5F9C8DFADDE26DAE81E3D743E9FEEAD821">>}]}
 ].
